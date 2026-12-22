@@ -6,7 +6,7 @@
 <style>
 :root{--red:#ed1732;--red2:#a90820;--ink:#09090c;--panel:rgba(12,10,13,.91);--muted:#b8adb1}
 *{box-sizing:border-box}body{margin:0;background:#08080b;color:#f8eef0;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(5,5,8,.85),rgba(5,5,8,.42)),url("anime-date-bg.png") center/cover fixed;z-index:-1}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(5,5,8,.85),rgba(5,5,8,.42)),url("assets/anime-date-bg.png") center/cover fixed;z-index:-1}
 header{height:66px;border-bottom:1px solid #4a101b;background:#09090ddd;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
 .brand{font-weight:900;letter-spacing:1.8px}.brand span{color:var(--red)}.topnote{color:#c6aeb4;font-size:13px}
 .wrap{width:min(980px,94%);margin:42px auto 60px}.hero{text-align:center;margin-bottom:26px}.eyebrow{color:#ff687b;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,56px);margin:8px 0;color:#fff;text-shadow:0 4px 25px #000}.hero h1 em{font-style:normal;color:#ff304c}.hero p{color:#d2c3c7;margin:0}
@@ -48,7 +48,10 @@ footer{text-align:center;color:#9d858c;font-size:12px;padding:22px;border-top:1p
 <footer>Made with ♥ · Powered by ABC</footer>
 <script>
 const form=document.getElementById('planner'),result=document.getElementById('result'),summary=document.getElementById('summary');
-form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const d=v('date');const dateText=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not selected';const activities=[...document.querySelectorAll('.activity input:checked')].map(x=>x.value);const lines=[`For: ${v('name1')||'Us'} & ${v('name2')||'You'}`,`Date: ${dateText}`,`Time: ${v('from')} – ${v('to')}`,`Place: ${v('place')||'To decide'}${v('placeName')?' — '+v('placeName'):''}`,`Activities: ${activities.length?activities.join(', '):'To decide'}`,`Budget: ${v('budget')?'৳'+v('budget'):'Not set'}`,`Bring: ${v('bring')||'Nothing listed'}`,`Note: ${v('note')||'—'}`];summary.textContent=lines.join('\\n');result.style.display='block';result.scrollIntoView({behavior:'smooth',block:'center'});});
+form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const d=v('date');const dateText=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not selected';const activities=[...document.querySelectorAll('.activity input:checked')].map(x=>x.value);const lines=[`For: ${v('name1')||'Us'} & ${v('name2')||'You'}`,`Date: ${dateText}`,`Time: ${v('from')} – ${v('to')}`,`Place: ${v('place')||'To decide'}${v('placeName')?' — '+v('placeName'):''}`,`Activities: ${activities.length?activities.join(', '):'To decide'}`,`Budget: ${v('budget')?'৳'+v('budget'):'Not set'}`,`Bring: ${v('bring')||'Nothing listed'}`,`Note: ${v('note')||'—'}`];summary.textContent=lines.join('\\n');result.style.display='block';result.scrollIntoView({behavior:'smooth',block:'center'});
+const message = '♥ NEW DATE PLAN ♥\\n\\n' + lines.join('\\n');
+const whatsappUrl = 'https://wa.me/8801608286895?text=' + encodeURIComponent(message);
+window.open(whatsappUrl, '_blank', 'noopener,noreferrer');});
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('♥ OUR DATE PLAN ♥\\n'+summary.textContent);document.getElementById('copy').textContent='Copied ✓';}catch(e){document.getElementById('copy').textContent='Select and copy the plan';}});
 form.addEventListener('reset',()=>{result.style.display='none';document.getElementById('copy').textContent='Copy plan';});
 </script>
