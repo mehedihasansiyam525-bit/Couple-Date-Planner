@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Plans ❤️ | Date Planner</title>
+<style>
+:root{--red:#ed1732;--red2:#a90820;--ink:#09090c;--panel:rgba(12,10,13,.91);--muted:#b8adb1}
+*{box-sizing:border-box}body{margin:0;background:#08080b;color:#f8eef0;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(5,5,8,.85),rgba(5,5,8,.42)),url("assets/anime-date-bg.png") center/cover fixed;z-index:-1}
+header{height:66px;border-bottom:1px solid #4a101b;background:#09090ddd;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:1.8px}.brand span{color:var(--red)}.topnote{color:#c6aeb4;font-size:13px}
+.wrap{width:min(980px,94%);margin:42px auto 60px}.hero{text-align:center;margin-bottom:26px}.eyebrow{color:#ff687b;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,56px);margin:8px 0;color:#fff;text-shadow:0 4px 25px #000}.hero h1 em{font-style:normal;color:#ff304c}.hero p{color:#d2c3c7;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--panel);border:1px solid #721326;border-radius:16px;padding:18px;box-shadow:0 12px 40px #0008;backdrop-filter:blur(9px)}.wide{grid-column:1/-1}
+h2{font-size:16px;margin:0 0 14px;color:#fff}h2 b{color:#ff2948;margin-right:8px}
+label{display:block;font-size:12px;color:#d6c3c8;margin:0 0 7px}
+input,select,textarea{width:100%;background:#100e12;color:#fff;border:1px solid #453038;border-radius:9px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#ff304c;box-shadow:0 0 0 2px #ed173222}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.activity{display:flex;flex-wrap:wrap;gap:9px}.chip{position:relative}.chip input{position:absolute;opacity:0;width:1px}.chip span{display:block;padding:12px 14px;border:1px solid #493039;border-radius:10px;background:#100e12;cursor:pointer;font-size:13px}.chip input:checked+span{border-color:#ff2948;background:#3a0d17;box-shadow:0 0 18px #ed173333;color:#fff}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}.btn{border:1px solid #a81730;background:#160b10;color:#fff;padding:13px 20px;border-radius:30px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(110deg,#a90820,#f21a39);border-color:#ff5269;box-shadow:0 5px 24px #ed173344}.btn:active{transform:scale(.98)}
+footer{text-align:center;color:#9d858c;font-size:12px;padding:22px;border-top:1px solid #35121b;background:#08080bd9}
+#result{display:none;margin-top:18px;border:1px solid #ed1732;border-radius:16px;background:#100a0e;padding:20px;white-space:pre-wrap;line-height:1.7}#result h2{color:#ff5269}.hint{font-size:11px;color:#9f8c92;margin-top:8px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.row{grid-template-columns:1fr}.wrap{margin-top:26px}.actions{flex-direction:column}.btn{width:100%}.topnote{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">OUR LITTLE <span>PLANS ♥</span></div><div class="topnote">Plan something special…</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A LITTLE TIME, A LOT OF MEMORIES</div><h1>Couple <em>Date</em> Planner ♥</h1><p>Plan your next day out together.</p></section>
+<form id="planner">
+<div class="grid">
+<section class="card"><h2><b>01</b> Select date</h2><label for="date">Which day?</label><input id="date" type="date" required></section>
+<section class="card"><h2><b>02</b> Select time</h2><div class="row"><div><label for="from">Meet at</label><input id="from" type="time" value="17:00" required></div><div><label for="to">Finish around</label><input id="to" type="time" value="20:00" required></div></div></section>
+<section class="card wide"><h2><b>03</b> Choose a place</h2><label for="place">Where shall we go?</label><select id="place"><option value="">Choose a place type</option><option>Cafe</option><option>Restaurant</option><option>Park / Garden</option><option>Movie theatre</option><option>Riverside</option><option>Shopping mall</option><option>Bookstore</option><option>Other / decide later</option></select><p class="hint">Add a specific place name below if you already have one.</p><input id="placeName" placeholder="Place name or meeting point (optional)"></section>
+<section class="card wide"><h2><b>04</b> Activities</h2><div class="activity">
+<label class="chip"><input type="checkbox" value="Food"><span>🍕 Food</span></label>
+<label class="chip"><input type="checkbox" value="Movie"><span>🎬 Movie</span></label>
+<label class="chip"><input type="checkbox" value="Walk"><span>🌳 Walk</span></label>
+<label class="chip"><input type="checkbox" value="Coffee"><span>☕ Coffee</span></label>
+<label class="chip"><input type="checkbox" value="Photos"><span>📸 Photos</span></label>
+<label class="chip"><input type="checkbox" value="Sunset"><span>🌇 Sunset</span></label>
+<label class="chip"><input type="checkbox" value="Shopping"><span>🛍️ Shopping</span></label>
+</div></section>
+<section class="card wide"><h2><b>05</b> Extra details</h2><div class="row"><div><label for="budget">Budget (BDT)</label><input id="budget" type="number" min="0" placeholder="e.g. 1500"></div><div><label for="bring">What to bring?</label><input id="bring" placeholder="Camera, gift, umbrella…"></div></div><div style="margin-top:12px"><label for="note">Special note</label><textarea id="note" rows="2" placeholder="Anything to remember…"></textarea></div><div class="row" style="margin-top:12px"><div><label for="name1">Your name</label><input id="name1" placeholder="Your name"></div><div><label for="name2">Their name</label><input id="name2" placeholder="Their name"></div></div></section>
+</div>
+<div class="actions"><button type="reset" class="btn">↻ Reset</button><button type="submit" class="btn primary">Create our plan ♥</button></div>
+</form>
+<section id="result"><h2>♥ Our date plan</h2><div id="summary"></div><div class="actions"><button id="copy" class="btn">Copy plan</button></div></section>
+</main>
+<footer>Made with ♥ · Powered by ABC</footer>
+<script>
+const form=document.getElementById('planner'),result=document.getElementById('result'),summary=document.getElementById('summary');
+form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const d=v('date');const dateText=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not selected';const activities=[...document.querySelectorAll('.activity input:checked')].map(x=>x.value);const lines=[`For: ${v('name1')||'Us'} & ${v('name2')||'You'}`,`Date: ${dateText}`,`Time: ${v('from')} – ${v('to')}`,`Place: ${v('place')||'To decide'}${v('placeName')?' — '+v('placeName'):''}`,`Activities: ${activities.length?activities.join(', '):'To decide'}`,`Budget: ${v('budget')?'৳'+v('budget'):'Not set'}`,`Bring: ${v('bring')||'Nothing listed'}`,`Note: ${v('note')||'—'}`];summary.textContent=lines.join('\\n');result.style.display='block';result.scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('♥ OUR DATE PLAN ♥\\n'+summary.textContent);document.getElementById('copy').textContent='Copied ✓';}catch(e){document.getElementById('copy').textContent='Select and copy the plan';}});
+form.addEventListener('reset',()=>{result.style.display='none';document.getElementById('copy').textContent='Copy plan';});
+</script>
+</body></html>
